@@ -1,4 +1,4 @@
-# kpi-scenario-forecasting
+# kpi-forecast-central-asia
 
 Code and data for the paper
 

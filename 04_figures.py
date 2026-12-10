@@ -18,7 +18,7 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 
 plt.rcParams.update({'font.family': 'serif', 'font.serif': ['Times New Roman', 'Liberation Serif', 'DejaVu Serif'],
-                     'font.size': 8, 'axes.labelsize': 8, 'xtick.labelsize': 7, 'ytick.labelsize': 7, 'legend.fontsize': 7,
+                     'font.size': 8, 'axes.labelsize': 8, 'xtick.labelsize': 8, 'ytick.labelsize': 8, 'legend.fontsize': 8,
                      'axes.spines.top': False, 'axes.spines.right': False, 'savefig.dpi': 400, 'savefig.bbox': 'tight',
                      'legend.frameon': False, 'mathtext.fontset': 'stix'})
 W = 3.2
@@ -50,15 +50,15 @@ def fig2_backtest():
     for k, (lab, col, ls, mk, dy) in sty.items():
         y = [100 * m[h].loc[k, 'MAE'] for h in (1, 2, 3)]
         ax.plot([1, 2, 3], y, color=col, ls=ls, marker=mk, ms=3.5, lw=1.6 if k == 'ridge' else 1)
-        ax.text(3.08, y[-1] + dy, lab, va='center', fontsize=7, color=col)
+        ax.text(3.08, y[-1] + dy, lab, va='center', fontsize=8, color=col)
     ax.set_xticks([1, 2, 3]); ax.set_xlim(0.85, 4.0)
-    ax.set_xlabel('Forecast horizon (years)'); ax.set_ylabel('MAE, top-10% share (pp)')
+    ax.set_xlabel('Forecast horizon (years)'); ax.set_ylabel('Mean absolute error\n(percentage points)')
     return fig
 
 def fig3_kpi_effects():
     co = pd.read_csv(R + 'ridge_coefficients_h2.csv', index_col=0)
     names = {'top10_lag': 'Current top-10% share', 'core_share': 'Core-journal share', 'funded_share': 'Funded share',
-             'q1_share': 'Q1 share (proxy)', 'growth': 'Output growth', 'intl_share': 'Intl co-authorship',
+             'q1_share': 'Q1 share (proxy)', 'growth': 'Output growth', 'intl_share': 'International coauthorship',
              'oa_share': 'Open-access share', 'log_art': 'Output volume (log)'}
     co = co.loc[list(names)][::-1]; yy = np.arange(len(co)); sig = (co.lo > 0) | (co.hi < 0)
     fig, ax = plt.subplots(figsize=(W, 2.5), layout='constrained')
@@ -66,19 +66,19 @@ def fig3_kpi_effects():
     ax.errorbar(100 * co.coef, yy, xerr=[100 * (co.coef - co.lo), 100 * (co.hi - co.coef)], fmt='none', ecolor='#777777', elinewidth=1, capsize=2)
     ax.scatter(100 * co.coef, yy, c=[C['blue'] if s else 'white' for s in sig], edgecolors=C['blue'], s=20, zorder=3)
     ax.set_yticks(yy); ax.set_yticklabels([names[i] for i in co.index])
-    ax.set_xlabel('Effect on top-10% share two years later (pp per 1 SD)')
+    ax.set_xlabel('Effect on top-10% share two years later\n(percentage points per standard deviation)')
     return fig
 
 def fig4_scenarios():
     a = pd.read_csv(R + 'scenarios_kz_2023_to_2025.csv', index_col=0)
     b = pd.read_csv(R + 'robust_count_scenarios_kz.csv', index_col=0)
-    sl = {'S1 core +10 pp': 'S1 Core share +10 pp', 'S2 Q1 +10 pp': 'S2 Q1 share +10 pp', 'S3 funded +10 pp': 'S3 Funded share +10 pp',
-          'S4 intl +10 pp': 'S4 Intl co-auth. +10 pp', 'S5 volume +50% in local journals': 'S5 Output +50%, local',
+    sl = {'S1 core +10 pp': 'S1 Core-journal share', 'S2 Q1 +10 pp': 'S2 Q1 share', 'S3 funded +10 pp': 'S3 Funded share',
+          'S4 intl +10 pp': 'S4 International\ncoauthorship', 'S5 volume +50% in local journals': 'S5 Output +50%,\ndomestic journals',
           'S6 core +10 pp & funded +10 pp': 'S6 S1 + S3'}
     order = list(sl)[::-1]; a, b = a.loc[order], b.loc[order]; yy = np.arange(len(order))
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(W, 2.5), sharey=True, layout='constrained')
-    for ax, e, lo, hi, xl, t in [(ax1, a.effect_pp, a.lo_pp, a.hi_pp, 'Top-10% share (pp)', '(a)'),
-                                 (ax2, b.effect_pct, b.lo_pct, b.hi_pct, 'Top-10% count (%)', '(b)')]:
+    for ax, e, lo, hi, xl, t in [(ax1, a.effect_pp, a.lo_pp, a.hi_pp, 'Top-10% share\n(percentage points)', '(a)'),
+                                 (ax2, b.effect_pct, b.lo_pct, b.hi_pct, 'Top-10% count\n(%)', '(b)')]:
         ax.axvline(0, color='#555555', lw=0.7)
         ax.barh(yy, e, color=[C['verm'] if v < 0 else C['blue'] for v in e], hatch=['////' if v < 0 else None for v in e],
                 edgecolor='white', lw=0, height=0.55, alpha=0.9)

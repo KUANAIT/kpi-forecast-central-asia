@@ -2,7 +2,7 @@
 
 Code and data for the paper
 
-> K. Aitzhanov and Zh. Basheyeva, "Forecasting the Effect of Research KPIs on University Research Performance: Evidence from Central Asia," submitted to the 2027 IEEE 4th International Student Conference on Digital Generation (IEEE DG 2027), Astana, Kazakhstan.
+> K. Aitzhanov and Zh. Basheyeva, "Forecasting the Effect of Research KPIs on University Research Performance: Evidence From Central Asia," submitted to the 2027 IEEE 4th International Student Conference on Digital Generation (IEEE DG 2027), Astana, Kazakhstan.
 
 The study builds an open panel of 93 universities from Kazakhstan, Uzbekistan, Kyrgyzstan, and Tajikistan (2015 to 2025) from OpenAlex, forecasts each university's share and number of articles in the world top 10% by citations one to three years ahead from its research KPIs, and compares KPI scenarios with Monte Carlo uncertainty.
 
@@ -25,8 +25,8 @@ python run_all.py
 | Table II, Fig. 2 | `02_model.py` | `results/backtest_metrics_h{1,2,3}.csv`, `results/significance_tests.csv` |
 | Fig. 3, Sec. IV-C | `02_model.py` | `results/ridge_coefficients_h2.csv`, `results/shap_importance_h2.csv`, `results/ablation_h2.csv` |
 | Fig. 4(a), Sec. IV-D | `02_model.py` | `results/scenarios_kz_2023_to_2025.csv` |
-| Fig. 4(b), Sec. IV-F | `03_robustness.py` | `results/robust_count_*.csv` |
-| Sec. IV-F, without Nazarbayev University | `03_robustness.py` | `results/robust_noNU_*.csv` |
+| Fig. 4(b), Sec. IV-D | `03_robustness.py` | `results/robust_count_*.csv` |
+| Sec. IV-E, without Nazarbayev University | `03_robustness.py` | `results/robust_noNU_*.csv` |
 | Sec. IV-E, QS and THE | `05_validation.py` | `results/validation_correlations.csv` |
 | Fig. 1 to Fig. 4 | `04_figures.py` | `figures/fig*.png` |
 

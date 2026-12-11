@@ -3,7 +3,7 @@
 Input:  data/openalex_panel_2015_2025.csv
 Output: results/table1_descriptives.csv              Table I
         results/backtest_metrics_h{1,2,3}.csv        Table II, Fig. 2
-        results/significance_tests.csv               Table II (p rows)
+        results/significance_tests.csv               Table II (p rows), ridge vs best baseline and vs ridge without KPIs
         results/backtest_predictions_h2.csv
         results/ridge_coefficients_h2.csv            Fig. 3
         results/shap_importance_h2.csv               Sec. IV-C
@@ -13,7 +13,7 @@ Output: results/table1_descriptives.csv              Table I
 import os, warnings
 import numpy as np, pandas as pd, shap
 from common import (load_panel, make, fit, backtest, metrics, compare, resample, scen, kz_2023,
-                    KPI, FEAT, SC, BASELINES, MIN_ARTICLES)
+                    KPI, FEAT, SC, BASELINES, NOKPI, MIN_ARTICLES)
 warnings.filterwarnings('ignore'); os.makedirs('results', exist_ok=True)
 N_BOOT = 500
 
@@ -28,13 +28,16 @@ print(f'Table I: {v.inst_id.nunique()} universities, {len(v)} university-years')
 # ---------- 1. backtest at horizons of 1 to 3 years (Sec. IV-B) ----------
 R, tests = {}, []
 for h in [1, 2, 3]:
-    R[h] = make(d, h); pr = backtest(R[h], h); mt = metrics(pr)
+    R[h] = make(d, h); pr = backtest(R[h], h)
+    pr['ridge_noKPI'] = backtest(R[h], h, NOKPI, ('ridge',))['ridge'].values   # same rows, same order
+    mt = metrics(pr, cols=BASELINES + ['ridge', 'gbm', 'ridge_noKPI'])
     mt.to_csv(f'results/backtest_metrics_h{h}.csv')
     if h == 2:
         pr.to_csv('results/backtest_predictions_h2.csv', index=False)
     best = mt.loc[BASELINES, 'MAE'].idxmin()           # compare against the strongest baseline at this horizon
     for mdl in ['ridge', 'gbm']:
         tests.append(dict(h=h, **compare(pr, best, mdl)))
+    tests.append(dict(h=h, **compare(pr, 'ridge_noKPI', 'ridge')))   # what the KPIs add
     print(f'h={h}: rows={len(R[h])} test cases={len(pr)}'); print(mt.round(4))
 pd.DataFrame(tests).to_csv('results/significance_tests.csv', index=False); print(pd.DataFrame(tests).round(4))
 

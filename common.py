@@ -20,6 +20,7 @@ SHARES = ['core_share', 'q1_share', 'intl_share', 'funded_share', 'oa_share', 't
 KPI = ['log_art', 'growth', 'core_share', 'q1_share', 'intl_share', 'funded_share', 'oa_share']
 FEAT = KPI + ['top10_lag', 'cty_UZ', 'cty_KG', 'cty_TJ']   # Kazakhstan is the reference country
 BASELINES = ['b_persist', 'b_mean', 'b_trend']
+NOKPI = ['top10_lag', 'cty_UZ', 'cty_KG', 'cty_TJ']   # the same ridge without KPIs: tests what the KPIs add (RQ2)
 
 
 def load_panel(path=PANEL):

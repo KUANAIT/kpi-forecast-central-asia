@@ -15,7 +15,7 @@ pip install -r requirements.txt
 python run_all.py
 ```
 
-`run_all.py` reproduces every number, table, and figure of the paper from the saved OpenAlex snapshot in `data/` in about two minutes. All random draws use fixed seeds, so a rerun gives identical results.
+`run_all.py` reproduces every number, table, and figure of the paper from the saved OpenAlex snapshot in `data/` in about three minutes. All random draws use fixed seeds, so a rerun gives identical results.
 
 ## Where each result comes from
 
@@ -25,7 +25,8 @@ python run_all.py
 | Table II, Fig. 2 | `02_model.py` | `results/backtest_metrics_h{1,2,3}.csv`, `results/significance_tests.csv` |
 | Fig. 3, Sec. IV-C | `02_model.py` | `results/ridge_coefficients_h2.csv`, `results/shap_importance_h2.csv`, `results/ablation_h2.csv` |
 | Fig. 4(a), Sec. IV-D | `02_model.py` | `results/scenarios_kz_2023_to_2025.csv` |
-| Fig. 4(b), Sec. IV-D | `03_robustness.py` | `results/robust_count_*.csv` |
+| Fig. 4(b), Sec. IV-D | `03_robustness.py` | `results/robust_count_scenarios_kz.csv` (count model), `results/scenarios_kz_implied_count.csv` (share model × articles) |
+| Sec. IV-E, count outcome | `03_robustness.py` | `results/robust_count_backtest_h2.csv`, `results/robust_count_tests_h2.csv`, `results/robust_count_coefficients_h2.csv` |
 | Sec. IV-E, without Nazarbayev University | `03_robustness.py` | `results/robust_noNU_*.csv` |
 | Sec. IV-E, QS and THE | `05_validation.py` | `results/validation_correlations.csv` |
 | Fig. 1 to Fig. 4 | `04_figures.py` | `figures/fig*.png` |
@@ -36,8 +37,8 @@ python run_all.py
 |---|---|
 | `01_collect_openalex.py` | Collects the panel from the OpenAlex API (not run by `run_all.py`, see below) |
 | `common.py` | Sample definition, KPIs, models, rolling-origin backtest, and scenarios shared by all scripts |
-| `02_model.py` | Descriptives, backtest at 1 to 3 years, KPI effects, scenarios |
-| `03_robustness.py` | Count outcome and refit without Nazarbayev University |
+| `02_model.py` | Descriptives, backtest at 1 to 3 years (including the same ridge without KPIs), KPI effects, scenarios |
+| `03_robustness.py` | Count outcome, refit without Nazarbayev University, and the count implied by the share model |
 | `04_figures.py` | Figures at IEEE column width |
 | `05_validation.py` | Rank correlations with QS and THE indicator scores |
 | `run_all.py` | Runs 02 to 05 in order (03 and 04 need the results of 02) |
